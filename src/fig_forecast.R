@@ -9,20 +9,13 @@ suppressPackageStartupMessages({
 })
 
 cmd_assign(.vals = "out/vals_forecast.rds",
+           .times_plot = "out/vals_times_plot.rds",
            orig = "London",
            dest = "South East",
            .out = "out/fig_forecast_london_se.rds")
 
 vals <- read_rds(.vals)
-
-times_all <- vals |>
-  pull(time) |>
-  unique()
-
-times_plot <- seq(from = max(times_all),
-                  to = min(times_all),
-                  by = -4) |>
-  sort()
+times_plot <- read_rds(.times_plot)
 
 data <- vals |>
   filter(reg_orig == orig) |>

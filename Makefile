@@ -19,7 +19,8 @@ figures := out/fig_direct_age_2016.pdf \
 tables := out/tab_hyper_all.tex \
           out/tab_ppc_all.tex \
           out/tab_waic_all.tex \
-          out/tab_resources_all.tex
+          out/tab_resources_all.tex \
+          out/tab_tmr_all.tex
 
 
 .PHONY: all
@@ -30,6 +31,12 @@ out/data.rds: src/data.R data/england-region-migration-2026-09-25.zip
 	Rscript $^ $@
 
 out/names_models.rds: src/names_models.R
+	Rscript $^ $@
+
+out/times_plot.rds: src/times_plot.R
+	Rscript $^ $@
+
+out/times_tmr.rds: src/times_tmr.R
 	Rscript $^ $@
 
 out/fig_direct_age_2016.pdf: src/fig_direct_age.R out/data.rds
@@ -154,15 +161,42 @@ out/fig_heldback.pdf: src/fig_heldback.R \
   config.yaml
 	Rscript $^ $@
 
-
-out/fig_forecast_london_se.pdf: src/fig_forecast.R out/vals_forecast.rds
+out/fig_forecast_london_se.pdf: src/fig_forecast.R \
+  out/vals_forecast.rds \
+  out/times_plot.rds
 	Rscript $^ $@ --orig=London --dest="South East"
 
-out/fig_forecast_se_london.pdf: src/fig_forecast.R out/vals_forecast.rds
+out/fig_forecast_se_london.pdf: src/fig_forecast.R \
+  out/vals_forecast.rds \
+  out/times_plot.rds
 	Rscript $^ $@ --orig="South East" --dest="London"
 
-out/fig_forecast_london_ne.pdf: src/fig_forecast.R out/vals_forecast.rds
+out/fig_forecast_london_ne.pdf: src/fig_forecast.R \
+  out/vals_forecast.rds \
+  out/times_plot.rds
 	Rscript $^ $@ --orig=London --dest="North East"
+
+out/vals_tmr_london_se.rds: src/vals_tmr.R \
+  out/vals_forecast.rds \
+  out/times_tmr.rds
+	Rscript $^ $@ --orig=London --dest="South East"
+
+out/vals_tmr_se_london.rds: src/vals_tmr.R \
+  out/vals_forecast.rds \
+  out/times_tmr.rds
+	Rscript $^ $@ --orig="South East" --dest="London"
+
+out/vals_tmr_london_ne.rds: src/vals_tmr.R \
+  out/vals_forecast.rds \
+  out/times_tmr.rds
+	Rscript $^ $@ --orig=London --dest="North East"
+
+out/tab_tmr_all.tex: src/tab_tmr_all.R \
+  out/vals_tmr_london_se.rds \
+  out/vals_tmr_london_ne.rds \
+  out/vals_tmr_se_london.rds \
+  config.yaml
+	Rscript $^ $@
 
 out/sensitivity_%.rds: src/sensitivity.R out/data.rds
 	Rscript $^ $@ --val_s=$*
@@ -176,13 +210,15 @@ out/vals_sensitivity_1.rds: src/vals_sensitivity.R out/fit_2.rds config.yaml
 out/fig_sensitivity_all_female.pdf: src/fig_sensitivity_all.R \
   out/vals_sensitivity_0.1.rds \
   out/vals_sensitivity_0.5.rds \
-  out/vals_sensitivity_1.rds
+  out/vals_sensitivity_1.rds \
+  out/times_plot.rds
 	Rscript $^ $@ --sex=Female
 
 out/fig_sensitivity_all_male.pdf: src/fig_sensitivity_all.R \
   out/vals_sensitivity_0.1.rds \
   out/vals_sensitivity_0.5.rds \
-  out/vals_sensitivity_1.rds
+  out/vals_sensitivity_1.rds \
+  out/times_plot.rds
 	Rscript $^ $@ --sex=Male
 
 out/fig_map_england.pdf: src/fig_map_england.R \

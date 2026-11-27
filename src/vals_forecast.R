@@ -27,6 +27,6 @@ forecast  <- fit |>
 
 out <- bind_rows(aug, forecast) |>
   mutate(draws_ci(.fitted)) |>
-  select(-.fitted, -.expected)
+  select(-.expected)
 
 write_rds(out, file = .out)

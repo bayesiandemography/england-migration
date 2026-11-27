@@ -36,7 +36,7 @@ out <- .ppc |>
   bind_rows(.id = "Model") |>
   pivot_wider(names_from = statistic,
               values_from = pc_pval_outside_interval) |>
-  xtable(caption = paste0("Percent of statistics from replicate data tests ",
+  xtable(caption = paste0("Percent of posterior predictive p-values ",
                           "outside the ", config$ppc_lower, "-",
                           config$ppc_upper, " range"),
          label = "tab:ppc",

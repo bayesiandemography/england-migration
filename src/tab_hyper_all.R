@@ -43,10 +43,25 @@ out <- .hyper |>
   select(model, term, level, value) |>
   pivot_wider(names_from = model,
               values_from = value) |>
-  mutate(level = case_when(level == "sd" ~ "$\\sigma$",
+  mutate(level = case_when(level == "sd" & term == "reg_orig" ~ "$\\sigma_{\\text{orig}}$",
+                           level == "sd" & term == "reg_dest" ~ "$\\sigma_{\\text{dest}}$",
+                           level == "sd" & term == "age" ~ "$\\sigma_{\\text{age}}$",
+                           level == "sd" & term == "time" ~ "$\\sigma_{\\text{time}}$",
                            level == "coef1" ~ "$\\phi_1$",
                            level == "coef2" ~ "$\\phi_2$",
-                           level == "slope" ~ "$\\eta$")) |>
+                           level == "slope" ~ "$\\eta_{\\text{time}}$",
+                           level == "sd" & term == "reg_orig:reg_dest" ~ "$\\sigma_{\\text{orig:dest}}$",
+                           level == "sd" & term == "reg_orig:age" ~ "$\\sigma_{\\text{orig:age}}$",
+                           level == "sd" & term == "reg_orig:time" ~ "$\\sigma_{\\text{orig:time}}$",
+                           level == "sd" & term == "reg_dest:age" ~ "$\\sigma_{\\text{dest:age}}$",
+                           level == "sd" & term == "reg_dest:time" ~ "$\\sigma_{\\text{dest:time}}$",
+                           level == "sd" & term == "age:time" ~ "$\\sigma_{\\text{age:time}}$",
+                           level == "sd" & term == "age:sex" ~ "$\\sigma_{\\text{age:sex}}$",
+                           level == "sd" & term == "reg_orig:reg_dest:age" ~ "$\\sigma_{\\text{orig:dest:age}}$",
+                           level == "sd" & term == "reg_orig:reg_dest:age:sex" ~ "$\\sigma_{\\text{orig:dest:age:sex}}$",
+                           level == "sd" & term == "reg_orig:reg_dest:age:time" ~ "$\\sigma_{\\text{orig:dest:age:time}}$"
+                           )
+         )|>
   mutate(term = sub("reg_orig", "Orig", term),
          term = sub("reg_dest", "Dest", term),
          term = sub("age", "Age", term),
@@ -58,8 +73,10 @@ out <- .hyper |>
          "Hyper-parameter" = level) |>
   xtable(caption = "Estimates for hyper-parameters",
          label = "tab:hyper",
-         align = rep(c("l", "p{1cm}", "p{3.3cm}"), times = c(2, 1, length(.hyper)))) |>
+         align = c("l", "p{2.9cm}", "p{2cm}",
+                   "p{3.2cm}", "p{3.2cm}", "p{3.2cm}")) |>
   print(file = .out,
+        size = "small",
         sanitize.colnames.function = identity,
         sanitize.text.function = identity,
         include.rownames = FALSE,

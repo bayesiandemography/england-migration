@@ -12,12 +12,16 @@ suppressPackageStartupMessages({
 cmd_assign_collect(.files = c("out/vals_sensitivity_0.1.rds",
                               "out/vals_sensitivity_0.5.rds",
                               "out/vals_sensitivity_1.rds",
+                              "out/times_plot.rds",
                               "out/fig_sensitivity_all_female.pdf"),
                    sex = "Female")
 
 n <- length(.files)
-.sens <- .files[1:(n-1)]
+.sens <- .files[1:(n-2)]
+.times_plot <- .files[n-1]
 .out <- .files[n]
+
+times_plot <- read_rds(.times_plot)
 
 names <- .sens |>
   sub("out/vals_sensitivity_(.*)\\.rds", "\\1", x = _) |>
@@ -27,15 +31,6 @@ vals <- .sens |>
   map(read_rds) |>
   set_names(names) |>
   bind_rows(.id = "model")
-
-times_all <- vals |>
-  pull(time) |>
-  unique()
-
-times_plot <- seq(from = max(times_all),
-                  to = min(times_all),
-                  by = -4) |>
-  sort()
 
 data <- vals |>
   filter(time %in% times_plot) |>
