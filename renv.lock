@@ -627,12 +627,12 @@
     },
     "command": {
       "Package": "command",
-      "Version": "0.2.0",
+      "Version": "0.3.0",
       "Source": "Repository",
       "Type": "Package",
       "Title": "Process Command Line Arguments",
       "Authors@R": "c( person(given = \"John\", family = \"Bryant\", email = \"john@bayesiandemography.com\", role = c(\"aut\", \"cre\")), person(\"Bayesian Demography Limited\", role = \"cph\"))",
-      "Description": "Process command line arguments, allowing scripts to behave like functions, with well-defined inputs and outputs. Helps make data analysis workflows more modular, and therefore more transparent, flexible, and reliable.",
+      "Description": "Process command line arguments. Processing includes checking, naming, and coercing to numeric, date, or logical. By capturing assumptions about inputs and outputs, the 'command' package can provide scripts with well defined interfaces, leading to safer, more modular data analysis pipelines.",
       "License": "MIT + file LICENSE",
       "Encoding": "UTF-8",
       "Depends": [
@@ -660,7 +660,7 @@
       "URL": "https://bayesiandemography.github.io/command/, https://github.com/bayesiandemography/command",
       "Config/Needs/website": "quarto, rmarkdown, fs",
       "BugReports": "https://github.com/bayesiandemography/command/issues",
-      "Config/roxygen2/version": "8.0.0",
+      "Config/roxygen2/version": "8.1.0",
       "NeedsCompilation": "no",
       "Author": "John Bryant [aut, cre], Bayesian Demography Limited [cph]",
       "Maintainer": "John Bryant <john@bayesiandemography.com>",
