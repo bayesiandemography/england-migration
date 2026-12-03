@@ -236,8 +236,3 @@ out/fig_forecast_od_male.pdf: src/fig_forecast_od.R out/vals_forecast.rds
 clean:
 	rm -rf out
 	mkdir out
-
-.PHONY: copy
-copy: $(figures) $(tables)
-	cp $(figures) ../british_migration/figures/
-	cp $(tables) ../british_migration/tables/
