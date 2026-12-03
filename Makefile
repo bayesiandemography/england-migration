@@ -27,7 +27,7 @@ tables := out/tab_hyper_all.tex \
 all: $(figures) $(tables)
 
 
-out/data.rds: src/data.R data/england-region-migration-2026-09-25.zip
+out/data.rds: src/data.R data/england-region-migration-2026-12-03.zip
 	Rscript $^ $@
 
 out/names_models.rds: src/names_models.R

@@ -6,7 +6,7 @@ suppressPackageStartupMessages({
   library(readr)
 })
 
-command::cmd_assign(.data = "data/england-region-migration-2026-09-25.zip",
+command::cmd_assign(.data = "data/england-region-migration-2026-12-03.zip",
                     .out = "out/data.rds")
 
 data <- read_csv(.data, col_types = "cccciid")
