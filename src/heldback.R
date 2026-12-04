@@ -17,7 +17,7 @@ cmd_assign(.data = "out/data.rds",
 data <- read_rds(.data)
 config <- read_yaml(.config)
 
-set.seed(config$random_seed)
+set.seed(config$seed)
 
 fnaive <- mig ~ reg_orig + reg_dest + age + sex + time
 

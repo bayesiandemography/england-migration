@@ -3,13 +3,18 @@ suppressPackageStartupMessages({
   library(command)
   library(bage)
   library(readr)
+  library(yaml)
 })
 
 cmd_assign(.data = "out/data.rds",
+           .config = "config.yaml",
            val_s = 0.1,
            .out = "out/sensitivity_01.rds")
 
 data <- read_rds(.data)
+config <- read_yaml(.config)
+
+set.seed(config$seed)
 
 f <- mig ~ (reg_orig + reg_dest + age + time)^2 + age * sex +
   reg_orig:reg_dest:age +
@@ -35,7 +40,7 @@ mod <- mod_pois(formula = f,
   set_prior(reg_orig:reg_dest:age:time ~ RW(s = val_s))
 
 out <- mod |>
-  fit()
+  fit(method = config$fit_method)
 
 print(out)
 

@@ -112,9 +112,6 @@ out/tab_hyper_all.tex: src/tab_hyper_all.R \
   out/names_models.rds
 	Rscript $^ $@
   
-out/forecast.rds: src/forecast.R out/fit_$(version_forecast).rds config.yaml
-	Rscript $^ $@
-
 out/vals_forecast.rds: src/vals_forecast.R  \
   out/fit_$(version_forecast).rds \
   out/aug_$(version_forecast).rds \
@@ -204,7 +201,7 @@ out/tab_tmr_all.tex: src/tab_tmr_all.R \
   config.yaml
 	Rscript $^ $@
 
-out/sensitivity_%.rds: src/sensitivity.R out/data.rds
+out/sensitivity_%.rds: src/sensitivity.R out/data.rds config.yaml
 	Rscript $^ $@ --val_s=$*
 
 out/vals_sensitivity_%.rds: src/vals_sensitivity.R out/sensitivity_%.rds config.yaml
