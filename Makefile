@@ -1,6 +1,10 @@
 
 version_forecast := 2
 
+# On macOS, stop the computer sleeping during timed model fits.
+# Elsewhere this is empty, and the fits run as normal.
+keep_awake := $(if $(shell command -v caffeinate),caffeinate -i)
+
 .SECONDARY:
 
 figures := out/fig_direct_age_2016.pdf \
@@ -85,8 +89,10 @@ out/tab_waic_all.tex: src/tab_waic_all.R \
   out/names_models.rds
 	Rscript $^ $@
 
+# Timings are only meaningful if nothing else runs at the same time:
+# don't use make -j for these.
 out/resources_%.rds: src/resources.R out/mod_%.rds  config.yaml
-	Rscript $^ $@
+	$(keep_awake) Rscript $^ $@
 
 out/tab_resources_all.tex: src/tab_resources_all.R \
   out/resources_0.rds \
